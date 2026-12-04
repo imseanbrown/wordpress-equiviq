@@ -9,6 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Validate and package
         shell: bash
         run: |
@@ -22,11 +25,15 @@ jobs:
           php tests/lead-theme.php
           php tests/lead-route.php
           php tests/lead-policy.php
-          zip -qr "equiviq-wordpress-${version}.zip" equiviq-wordpress
-      - name: Publish installable ZIP
+          archive="equiviq-wordpress-${version}.zip"
+          zip -qr "$archive" equiviq-wordpress
+          node scripts/public-release.mjs prepare "$version" "$(git rev-parse HEAD)" "$archive" > "$archive.release.json"
+      - name: Stage ZIP for offline signing
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
+          set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
-          gh release create "$GITHUB_REF_NAME" "equiviq-wordpress-${version}.zip" --verify-tag --generate-notes --latest
+          archive="equiviq-wordpress-${version}.zip"
+          gh release create "$GITHUB_REF_NAME" "$archive" "$archive.release.json" --draft --verify-tag --generate-notes
