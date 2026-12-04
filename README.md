@@ -4,7 +4,7 @@ This repository contains only the installable WordPress site plugin. The Equiviq
 
 ## Install
 
-Download the `equiviq-wordpress-<version>.zip` asset from the [latest release](https://github.com/imseanbrown/wordpress-equiviq/releases/latest). In WordPress, use **Plugins → Add New → Upload Plugin**. Configure the Equiviq API URL and key under **Equiviq → Connection settings**. See [the plugin guide](equiviq-wordpress/README.txt) for setup details.
+Download the `equiviq-wordpress-<version>.zip` asset from the [latest release](https://github.com/imseanbrown/wordpress-equiviq/releases/latest). Verify a signed release with the [archive verification procedure](docs/release-signing.md), then upload it using **Plugins → Add New → Upload Plugin**. Configure the Equiviq API URL and key under **Equiviq → Connection settings**. See [the plugin guide](equiviq-wordpress/README.txt) for setup details.
 
 ## Updates
 
@@ -12,4 +12,4 @@ Version 0.2.2 introduces GitHub release detection through WordPress's `Update UR
 
 The updater accepts only a release asset named `equiviq-wordpress-<version>.zip` from this repository. Source archives generated automatically by GitHub are not installable plugin ZIPs.
 
-To release a new version, update both version strings in `equiviq-wordpress/equiviq-wordpress.php`, push the change, then tag that commit `v<version>` and push the tag. The release workflow validates the version and attaches the installable ZIP.
+To release a new version, update both version strings in `equiviq-wordpress/equiviq-wordpress.php`, push the change, then tag that commit `v<version>` and push the tag. The release workflow stages a draft with the installable ZIP and release statement for offline signing.
