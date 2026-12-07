@@ -22,6 +22,7 @@ jobs:
           php tests/lead-theme.php
           php tests/lead-route.php
           php tests/lead-policy.php
+          php tests/form-designer.php
           zip -qr "equiviq-wordpress-${version}.zip" equiviq-wordpress
       - name: Publish installable ZIP
         env:
